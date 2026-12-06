@@ -1,0 +1,13 @@
+<% content_for :title, "Novo produto" %>
+
+<div class="page-header">
+  <div>
+    <h2>Novo produto</h2>
+    <p>Preencha os dados para cadastrar um produto.</p>
+  </div>
+  <%= link_to "Voltar", products_path %>
+</div>
+
+<div class="card">
+  <%= render "form", product: @product %>
+</div>

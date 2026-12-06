@@ -1,0 +1,45 @@
+<% content_for :title, @product.name %>
+
+<div class="page-header">
+  <div>
+    <h2><%= @product.name %></h2>
+    <p>Detalhes do produto.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to "Editar", edit_product_path(@product), class: "btn-link" %>
+    <%= link_to "Voltar", products_path %>
+  </div>
+</div>
+
+<div class="card">
+  <dl class="details">
+    <div class="detail-row">
+      <dt>Nome</dt>
+      <dd><%= @product.name %></dd>
+    </div>
+    <div class="detail-row">
+      <dt>Categoria</dt>
+      <dd><%= @product.category.presence || "-" %></dd>
+    </div>
+    <div class="detail-row">
+      <dt>Preço</dt>
+      <dd><%= number_to_currency(@product.price, unit: "R$ ", separator: ",", delimiter: ".") %></dd>
+    </div>
+    <div class="detail-row">
+      <dt>Quantidade</dt>
+      <dd><%= @product.quantity %></dd>
+    </div>
+    <div class="detail-row">
+      <dt>Valor total em estoque</dt>
+      <dd><%= number_to_currency(@product.total_value, unit: "R$ ", separator: ",", delimiter: ".") %></dd>
+    </div>
+    <div class="detail-row">
+      <dt>Descrição</dt>
+      <dd><%= @product.description.presence || "Sem descrição." %></dd>
+    </div>
+  </dl>
+</div>
+
+<div class="danger-zone">
+  <%= button_to "Excluir produto", @product, method: :delete, data: { turbo_confirm: "Tem certeza que deseja excluir este produto?" }, class: "btn-danger" %>
+</div>

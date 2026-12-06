@@ -1,0 +1,44 @@
+<%= form_with(model: product) do |form| %>
+  <% if product.errors.any? %>
+    <div class="form-errors">
+      <h3><%= pluralize(product.errors.count, "erro") %> impediram o salvamento:</h3>
+      <ul>
+        <% product.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-grid">
+    <div class="field">
+      <%= form.label :name, "Nome" %>
+      <%= form.text_field :name, placeholder: "Ex.: Caderno universitário" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :category, "Categoria" %>
+      <%= form.text_field :category, placeholder: "Ex.: Papelaria" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :price, "Preço (R$)" %>
+      <%= form.number_field :price, step: "0.01", min: "0", placeholder: "0,00" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :quantity, "Quantidade" %>
+      <%= form.number_field :quantity, step: "1", min: "0", placeholder: "0" %>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= form.label :description, "Descrição" %>
+    <%= form.text_area :description, rows: 4, placeholder: "Detalhes opcionais sobre o produto..." %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit "Salvar produto" %>
+    <%= link_to "Cancelar", (product.persisted? ? product_path(product) : products_path), class: "btn-secondary-link" %>
+  </div>
+<% end %>

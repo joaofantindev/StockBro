@@ -1,0 +1,51 @@
+<% content_for :title, "Produtos" %>
+
+<div class="page-header">
+  <div>
+    <h2>Produtos</h2>
+    <p>Gerencie seu catálogo de forma simples.</p>
+  </div>
+  <%= link_to "Novo produto", new_product_path, class: "btn-link" %>
+</div>
+
+<div class="summary-bar">
+  <span><strong><%= @products.size %></strong> produto(s) cadastrado(s)</span>
+  <span>Valor total em estoque: <strong><%= number_to_currency(@products.sum(&:total_value), unit: "R$ ", separator: ",", delimiter: ".") %></strong></span>
+</div>
+
+<% if @products.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Categoria</th>
+        <th>Preço</th>
+        <th>Qtd.</th>
+        <th>Valor em estoque</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td><%= link_to product.name, product %></td>
+          <td><%= product.category.presence || "-" %></td>
+          <td><%= number_to_currency(product.price, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+          <td><%= product.quantity %></td>
+          <td><%= number_to_currency(product.total_value, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+          <td class="actions">
+            <%= link_to "Ver", product %>
+            <%= link_to "Editar", edit_product_path(product) %>
+            <%= button_to "Excluir", product, method: :delete, data: { turbo_confirm: "Tem certeza que deseja excluir este produto?" }, class: "btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="empty-state">
+    <h3>Nenhum produto cadastrado</h3>
+    <p>Comece adicionando o primeiro produto ao seu catálogo.</p>
+    <%= link_to "Cadastrar produto", new_product_path, class: "btn-link" %>
+  </div>
+<% end %>

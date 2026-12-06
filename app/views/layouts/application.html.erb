@@ -24,6 +24,26 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header class="app-header">
+      <div>
+        <p class="app-kicker">Sistema simples</p>
+        <h1 class="app-title">Gestão de Produtos</h1>
+      </div>
+      <nav class="app-nav">
+        <%= link_to "Produtos", products_path %>
+        <%= link_to "Novo produto", new_product_path, class: "btn-link" %>
+      </nav>
+    </header>
+
+    <% if notice.present? %>
+      <p class="flash flash-notice"><%= notice %></p>
+    <% end %>
+    <% if alert.present? %>
+      <p class="flash flash-alert"><%= alert %></p>
+    <% end %>
+
+    <main>
+      <%= yield %>
+    </main>
   </body>
 </html>

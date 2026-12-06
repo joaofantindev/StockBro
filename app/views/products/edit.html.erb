@@ -1,0 +1,13 @@
+<% content_for :title, "Editar produto" %>
+
+<div class="page-header">
+  <div>
+    <h2>Editar produto</h2>
+    <p>Atualize as informações de <strong><%= @product.name %></strong>.</p>
+  </div>
+  <%= link_to "Voltar", @product %>
+</div>
+
+<div class="card">
+  <%= render "form", product: @product %>
+</div>
